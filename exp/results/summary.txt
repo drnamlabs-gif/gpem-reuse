@@ -1,0 +1,53 @@
+E1 Fisher model, k=4, n=10, 5 seeds: mean log10(local error / reuse error) (>0 = reuse better)
+  rho=1.000   0.73   0.79   1.27   2.58   5.00   9.65   7.00
+  rho=0.999   0.73   0.73   1.29   1.87   1.27  -0.39  -3.59
+  rho=0.990   0.72   0.72   1.07   0.88   0.19  -1.41  -4.63
+  rho=0.970   0.69   0.60   0.79   0.51  -0.25  -1.89  -5.22
+  rho=0.900   0.48   0.37   0.23   0.00  -0.86  -2.36  -5.76
+  rho=0.800   0.33   0.15   0.05  -0.31  -1.15  -2.65  -5.69
+  rho=0.600   0.11   0.01  -0.23  -0.63  -1.43  -3.03  -6.15
+  rho=0.400   0.02  -0.15  -0.41  -0.84  -1.66  -3.34  -6.49
+  rho=0.200  -0.05  -0.22  -0.49  -0.89  -1.61  -3.11  -6.41
+  rho=0.000  -0.11  -0.34  -0.63  -1.08  -1.86  -3.51  -6.56
+
+E2 controlled call sites (pop 500, 200 generations, 5 seeds): final test NMSE, median [min,max]
+  m=4: reuse 0.0000 [0.0000,0.0000]  local 0.2878 [0.0605,0.4529]  predicted reuse floor 0.0000  MW p=0.00794  local overtakes reuse at gen None
+      gen  10: reuse 0.0000  local 0.4356
+      gen  25: reuse 0.0000  local 0.4377
+      gen  50: reuse 0.0000  local 0.3966
+      gen 100: reuse 0.0000  local 0.3226
+  m=3: reuse 0.3963 [0.3947,0.4312]  local 0.2198 [0.0716,0.2941]  predicted reuse floor 0.3750  MW p=0.00794  local overtakes reuse at gen 13
+      gen  10: reuse 0.3992  local 0.4278
+      gen  25: reuse 0.3957  local 0.3294
+      gen  50: reuse 0.3962  local 0.2475
+      gen 100: reuse 0.3963  local 0.2237
+  m=2: reuse 0.5048 [0.4938,0.5180]  local 0.1427 [0.0848,0.1771]  predicted reuse floor 0.4893  MW p=0.00794  local overtakes reuse at gen 6
+      gen  10: reuse 0.5048  local 0.3590
+      gen  25: reuse 0.5076  local 0.1701
+      gen  50: reuse 0.5076  local 0.1709
+      gen 100: reuse 0.5048  local 0.1682
+  m=1: reuse 0.5739 [0.5539,0.5859]  local 0.0835 [0.0000,0.2440]  predicted reuse floor 0.5630  MW p=0.00794  local overtakes reuse at gen 5
+      gen  10: reuse 0.5768  local 0.3967
+      gen  25: reuse 0.5870  local 0.1682
+      gen  50: reuse 0.5865  local 0.0833
+      gen 100: reuse 0.5739  local 0.0833
+
+E3 mutation effects on the final best program (controlled arms): median over seeds
+  m=4 reuse: p_beneficial 0.000  p_neutral 0.046  median |effect| (non-neutral) 0.8266
+  m=4 local: p_beneficial 0.005  p_neutral 0.000  median |effect| (non-neutral) 0.2365
+  m=3 reuse: p_beneficial 0.000  p_neutral 0.000  median |effect| (non-neutral) 0.3982
+  m=3 local: p_beneficial 0.000  p_neutral 0.000  median |effect| (non-neutral) 0.2380
+  m=2 reuse: p_beneficial 0.000  p_neutral 0.000  median |effect| (non-neutral) 0.2169
+  m=2 local: p_beneficial 0.000  p_neutral 0.004  median |effect| (non-neutral) 0.2191
+  m=1 reuse: p_beneficial 0.000  p_neutral 0.000  median |effect| (non-neutral) 0.2229
+  m=1 local: p_beneficial 0.000  p_neutral 0.004  median |effect| (non-neutral) 0.1661
+
+E4 full ADF vs plain tree GP (evolved main, pop 1000): final test NMSE median [min,max], ADF calls
+  m=4: adf 0.4301 [0.2628,0.5733]  plain 0.3388 [0.2346,0.7893]  MW p=0.548  calls [1, 2, 8, 1, 3]
+        adf-branch mutations: p_benef 0.000, median|eff| 0.1170;  main-branch: p_benef 0.000, median|eff| 0.1484
+  m=3: adf 0.2410 [0.1118,0.4925]  plain 0.1136 [0.0001,0.1896]  MW p=0.0556  calls [1, 1, 2, 3, 3]
+        adf-branch mutations: p_benef 0.000, median|eff| 0.2240;  main-branch: p_benef 0.000, median|eff| 0.2620
+  m=2: adf 0.4921 [0.2707,0.5757]  plain 0.2062 [0.0858,0.5432]  MW p=0.222  calls [0, 2, 2, 5, 2]
+        adf-branch mutations: p_benef 0.000, median|eff| 0.0521;  main-branch: p_benef 0.000, median|eff| 0.0555
+  m=1: adf 0.3363 [0.2822,0.3467]  plain 0.2377 [0.0715,0.3835]  MW p=0.222  calls [3, 2, 3, 1, 1]
+        adf-branch mutations: p_benef 0.000, median|eff| 0.0675;  main-branch: p_benef 0.000, median|eff| 0.1875
